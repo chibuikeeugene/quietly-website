@@ -4,6 +4,16 @@ Static public landing page for Quietly, intended for GitHub Pages.
 
 ## Publishing
 
-The website should live in a separate public repository, for example `chibuikeeugene/quietly-website`. Keep the application source repository private.
+The website is deployed from the `website/` directory in the main repository through
+`.github/workflows/pages.yml`.
 
-The download buttons currently point to the public `quietly-downloads` release repository. Do not publish an unsigned development build as the main public download. The release pipeline should first sign the app with Developer ID, notarize it, staple the ticket, and publish the resulting DMG/ZIP and checksum.
+The download buttons point to the main repository's latest GitHub Release. Do not publish an
+unsigned development build as the main public download. The release pipeline should first
+sign the macOS app with Developer ID, notarize it, staple the ticket, and publish the macOS
+DMG/ZIP plus the Windows ZIP and checksums.
+
+The intended Pages URL is:
+
+```text
+https://chibuikeeugene.github.io/quietly-website/
+```
