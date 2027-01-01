@@ -29,10 +29,10 @@
           <p class="hero-lede">Conversations, career workflows, profile context, and local AI in one focused Mac app.</p>
           <div class="hero-actions" id="download">
             <a class="button button-primary" href="https://github.com/chibuikeeugene/quietly/releases" target="_blank" rel="noreferrer">Download for Mac</a>
-            <a class="button button-secondary" href="https://github.com/chibuikeeugene/quietly/releases" target="_blank" rel="noreferrer">Download for Windows</a>
+            <a id="windows-download" class="button button-secondary" href="https://github.com/chibuikeeugene/quietly/releases" target="_blank" rel="noreferrer">Download for Windows</a>
             <a class="button button-secondary" href="https://github.com/chibuikeeugene/quietly/releases" target="_blank" rel="noreferrer">View release notes</a>
           </div>
-          <p class="download-note">Apple Silicon · macOS 13+ · Windows 10/11 x64 · Development build available now</p>
+          <p id="windows-download-status" class="download-note">Apple Silicon · macOS 13+ · Windows 10/11 x64 · latest Windows ZIP is resolved from GitHub Releases</p>
         </div>
         <div class="hero-card" aria-label="Quietly product preview">
           <div class="window-bar"><i></i><i></i><i></i><span>Quietly</span></div>
@@ -56,16 +56,42 @@
       <section class="privacy-section" id="privacy">
         <div class="section-shell privacy-grid">
           <div><p class="eyebrow">YOUR DATA, YOUR WORKSPACE</p><h2>Designed for data localization.</h2></div>
-          <div><p>Quietly is designed to keep app data, job records, profile files, chat history, attachments, and generated outputs in the user’s local data directory. The guided setup can download a suitable open-source model through Ollama; the model is not bundled into the app.</p><p class="muted">Network features, remote providers, and web retrieval remain configurable when you choose to use them.</p></div>
+          <div><p>Quietly’s guided local setup is the privacy-first path: prompts, profile files, chats, jobs, attachments, and generated outputs stay in the local Quietly data directory, while Ollama stores the downloaded open-source model locally. The trade-off is hardware: Quietly selects a model that fits the computer, so machines with limited RAM or CPU may use a smaller, slower, or less capable model.</p><p class="muted">Advanced setup lets you provide a local or remote endpoint and choose a faster, larger, or more capable model. Remote hosting can improve speed and capability, but prompts and relevant context are exchanged with the provider, so full data localization is no longer maintained. You can switch modes later.</p></div>
         </div>
       </section>
 
       <section class="section-shell requirements">
         <div class="section-heading"><p class="eyebrow">GET STARTED</p><h2>Download, open, and choose your setup.</h2></div>
-        <div class="steps"><div><b>01</b><h3>Install Quietly</h3><p>Download the current macOS or Windows build from GitHub Releases. Development builds are clearly marked until the signed production release is available.</p></div><div><b>02</b><h3>Choose your model path</h3><p>Use guided local setup or enter an advanced provider configuration.</p></div><div><b>03</b><h3>Make it yours</h3><p>Configure your profile and start using conversations and career features.</p></div></div>
+        <div class="steps"><div><b>01</b><h3>Install Quietly</h3><p>Download the current macOS or Windows build from GitHub Releases. Development builds are clearly marked until the signed production release is available.</p></div><div><b>02</b><h3>Choose your model path</h3><p>Choose Guided local setup for maximum privacy and local data residency, accepting hardware-based model limits. Choose Advanced setup for a configured local or remote endpoint and higher speed or capability, understanding that remote providers receive the context you send.</p></div><div><b>03</b><h3>Make it yours</h3><p>Use the guided tour to configure your profile, Career workspace, and Settings. Quietly can then personalize job matching, conversations, permissions, and model behavior.</p></div></div>
       </section>
     </main>
 
     <footer class="site-footer"><div><span class="brand-mark">Q<span>.</span></span> Quietly</div><p>Private intelligent workspace for macOS and Windows.</p><a href="https://github.com/chibuikeeugene/quietly" target="_blank" rel="noreferrer">Source and documentation</a></footer>
   </body>
+  <script>
+    // GitHub Pages cannot know the current release version at build time. Resolve
+    // the latest Windows asset at runtime and keep the Releases page as fallback.
+    (() => {
+      const button = document.getElementById('windows-download');
+      const status = document.getElementById('windows-download-status');
+      const releases = 'https://github.com/chibuikeeugene/quietly/releases';
+      fetch('https://api.github.com/repos/chibuikeeugene/quietly/releases/latest', {
+        headers: { Accept: 'application/vnd.github+json' }
+      })
+        .then(response => response.ok ? response.json() : Promise.reject())
+        .then(release => {
+          const asset = (release.assets || []).find(item =>
+            /^Quietly-Windows-x64-v.*\.zip$/i.test(item.name)
+          );
+          if (!asset) throw new Error('Windows asset unavailable');
+          button.href = asset.browser_download_url;
+          button.dataset.release = release.tag_name || '';
+          if (status) status.textContent = `${release.tag_name} · Windows 10/11 x64 · direct ZIP download`;
+        })
+        .catch(() => {
+          button.href = releases;
+          if (status) status.textContent = 'Windows 10/11 x64 · open Releases to choose the latest available Windows ZIP';
+        });
+    })();
+  </script>
 </html>
