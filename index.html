@@ -1,17 +1,113 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="description" content="Quietly is a private intelligent workspace for conversations, career workflows, and local-first AI." /><title>Quietly — Your private intelligent workspace</title><link rel="stylesheet" href="styles.css" /></head>
-<body>
-<header class="site-header"><a class="brand" href="#top" aria-label="Quietly home"><span class="brand-mark">Q<span>.</span></span><span>Quietly</span></a><nav aria-label="Primary navigation"><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#download">Download</a><a class="nav-cta" href="https://github.com/chibuikeeugene/quietly/releases" target="_blank" rel="noreferrer">Releases</a></nav></header>
-<main id="top">
-<section class="hero section-shell"><div class="hero-copy"><p class="eyebrow">PRIVATE · LOCAL-FIRST · macOS + WINDOWS</p><h1>Your intelligent workspace, quietly.</h1><p class="hero-lede">Conversations, career workflows, profile context, and local AI in one focused Mac app.</p><div class="hero-actions" id="download"><a class="button button-primary" href="https://github.com/chibuikeeugene/quietly/releases" target="_blank" rel="noreferrer">Download for Mac</a><a id="windows-download" class="button button-secondary" href="https://github.com/chibuikeeugene/quietly/releases" target="_blank" rel="noreferrer">Download for Windows</a><a class="button button-secondary" href="https://github.com/chibuikeeugene/quietly/releases" target="_blank" rel="noreferrer">View release notes</a></div><p id="windows-download-status" class="download-note">Apple Silicon · macOS 13+ · Windows 10/11 x64 · finding the latest Windows ZIP…</p></div><div class="hero-card" aria-label="Quietly product preview"><div class="window-bar"><i></i><i></i><i></i><span>Quietly</span></div><div class="preview-layout"><aside><strong>QUIETLY</strong><span>New chat</span><span>Career</span><span>Settings</span><em>PRIVATE MODE</em><small>Local service · running</small></aside><div class="preview-main"><p class="preview-label">CONVERSATION</p><div class="answer"><span class="status-dot"></span><h3>Your organized answer will appear here.</h3><p>Use your profile, attachments, and local model context to work with your information.</p></div><div class="composer">Ask anything, paste context, or start practice listening… <b>➤</b></div></div></div></div></section>
-<section class="section-shell" id="features"><div class="section-heading"><p class="eyebrow">ONE WORKSPACE</p><h2>Built around the way you work.</h2><p>Quietly keeps your working context close while giving you practical tools for thinking, searching, and moving your career forward.</p></div><div class="feature-grid"><article><span class="feature-icon">✦</span><h3>Local-first intelligence</h3><p>Use a locally running Ollama model when you want your conversations, profile material, and generated work to remain on your Mac.</p></article><article><span class="feature-icon">⌁</span><h3>Career workflows</h3><p>Search, rank, save, apply, and follow up on opportunities against your profile and CV variants.</p></article><article><span class="feature-icon">◌</span><h3>Useful context</h3><p>Attach documents, images, audio, and web context so responses can be grounded in the material that matters.</p></article><article><span class="feature-icon">↗</span><h3>Clear conversations</h3><p>Stream answers progressively with readable formatting, equations, attachments, and a chat history that stays easy to follow.</p></article></div></section>
-<section class="privacy-section" id="privacy"><div class="section-shell privacy-grid"><div><p class="eyebrow">YOUR DATA, YOUR WORKSPACE</p><h2>Designed for data localization.</h2></div><div><p>Quietly’s guided local setup is the privacy-first path: prompts, profile files, chats, jobs, attachments, and generated outputs stay in the local Quietly data directory, while Ollama stores the downloaded open-source model locally. The trade-off is hardware: Quietly selects a model that fits the computer, so machines with limited RAM or CPU may use a smaller, slower, or less capable model.</p><p class="muted">Advanced setup lets you provide a local or remote endpoint and choose a faster, larger, or more capable model. Remote hosting can improve speed and capability, but prompts and relevant context are exchanged with the provider, so full data localization is no longer maintained. You can switch modes later.</p></div></div></section>
-<section class="section-shell requirements"><div class="section-heading"><p class="eyebrow">GET STARTED</p><h2>Download, open, and choose your setup.</h2></div><div class="steps"><div><b>01</b><h3>Install Quietly</h3><p>Download the current macOS or Windows build from GitHub Releases. Development builds are clearly marked until the signed production release is available.</p></div><div><b>02</b><h3>Choose your model path</h3><p>Choose Guided local setup for maximum privacy and local data residency, accepting hardware-based model limits. Choose Advanced setup for a configured local or remote endpoint and higher speed or capability, understanding that remote providers receive the context you send.</p></div><div><b>03</b><h3>Make it yours</h3><p>Use the guided tour to configure your profile, Career workspace, and Settings. Quietly can then personalize job matching, conversations, permissions, and model behavior.</p></div></div></section>
-</main><footer class="site-footer"><div><span class="brand-mark">Q<span>.</span></span> Quietly</div><p>Private intelligent workspace for macOS and Windows.</p><a href="https://github.com/chibuikeeugene/quietly" target="_blank" rel="noreferrer">Source and documentation</a></footer>
-<script>
-(() => {
- const button=document.getElementById('windows-download'); const status=document.getElementById('windows-download-status'); const releases='https://github.com/chibuikeeugene/quietly/releases'; const assetPattern=/^Quietly-Windows-x64-v.*\.zip$/i;
- fetch('https://api.github.com/repos/chibuikeeugene/quietly/releases?per_page=20',{headers:{Accept:'application/vnd.github+json'}}).then(response=>response.ok?response.json():Promise.reject()).then(releaseList=>{ const release=(releaseList||[]).find(candidate=>(candidate.assets||[]).some(item=>assetPattern.test(item.name))); if(!release) throw new Error('Windows asset unavailable'); const asset=release.assets.find(item=>assetPattern.test(item.name)); button.href=asset.browser_download_url; button.dataset.release=release.tag_name||''; if(status) status.textContent=release.tag_name+' · Windows 10/11 x64 · direct ZIP download'; }).catch(()=>{button.href=releases; if(status) status.textContent='Windows 10/11 x64 · open Releases to choose the latest available Windows ZIP';});
-})();
-</script></body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Quietly is a private, agentic workspace that turns your conversations, career, and wealth context into grounded next actions." />
+    <title>Quietly — Your private intelligent workspace</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Quietly home">
+        <span class="brand-mark">Q<span>.</span></span>
+        <span>Quietly</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#download">Download</a>
+        <a class="nav-cta" href="https://github.com/chibuikeeugene/quietly/releases" target="_blank" rel="noreferrer">Releases</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero section-shell">
+        <div class="hero-copy">
+          <p class="eyebrow">PRIVATE · CONTEXTUAL · ACTION-ORIENTED</p>
+          <h1>AI that remembers what you are trying to do.</h1>
+          <p class="hero-lede">Quietly turns your conversations, documents, career plans, and money check-ins into one calm workspace that explains what matters, why it matters, and what to do next.</p>
+          <div class="hero-actions" id="download">
+            <a class="button button-primary" href="https://github.com/chibuikeeugene/quietly/releases" target="_blank" rel="noreferrer">Download for macOS</a>
+            <a id="windows-download" class="button button-secondary" href="https://github.com/chibuikeeugene/quietly/releases" target="_blank" rel="noreferrer">Download for Windows</a>
+            <a class="button button-secondary" href="https://github.com/chibuikeeugene/quietly/releases" target="_blank" rel="noreferrer">View release notes</a>
+          </div>
+          <p id="windows-download-status" class="download-note">Local-first setup · macOS + Windows · development builds are clearly labelled</p>
+        </div>
+        <div class="hero-card" aria-label="Quietly product preview">
+          <div class="window-bar"><i></i><i></i><i></i><span>Quietly</span></div>
+          <div class="preview-layout">
+            <aside><strong>QUIETLY</strong><span>Conversation</span><span>Career</span><span>Wealth</span><span>Settings</span><em>PRIVATE MODE</em><small>Context ready · next action clear</small></aside>
+            <div class="preview-main"><p class="preview-label">CONVERSATION</p><div class="answer"><span class="status-dot"></span><h3>Your organized answer will appear here.</h3><p>Use your profile, attachments, and local model context to work with your information.</p></div><div class="composer">Ask anything, paste context, or start practice listening… <b>➤</b></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-shell" id="features">
+        <div class="section-heading"><p class="eyebrow">ONE WORKSPACE</p><h2>Less prompting. More continuity.</h2><p>Quietly is designed around the work that carries across days and decisions—not isolated answers that disappear when the chat ends.</p></div>
+        <div class="feature-grid">
+          <article><span class="feature-icon">✦</span><h3>Private by design</h3><p>Keep chats, profiles, attachments, plans, and records in Quietly’s local data directory. Choose a local model or consciously connect a remote endpoint.</p></article>
+          <article><span class="feature-icon">⌁</span><h3>Agentic, with boundaries</h3><p>Quietly can gather context, use the internet when needed, and prepare work—but explains the next step and keeps consequential actions subject to your approval.</p></article>
+          <article><span class="feature-icon">◌</span><h3>Career intelligence</h3><p>Match opportunities to your actual profile and CV evidence, surface requirements and gaps, and carry a job from discovery through preparation and tracking.</p></article>
+          <article><span class="feature-icon">↗</span><h3>Wealth continuity</h3><p>Connect income, spending, taxes, cash, debt, contributions, portfolio snapshots, and goals into a simple weekly or monthly money pulse.</p></article>
+        </div>
+      </section>
+
+      <section class="section-shell moat-section" id="difference">
+        <div class="section-heading"><p class="eyebrow">THE QUIETLY DIFFERENCE</p><h2>A copilot that works from your life, not just your prompt.</h2><p>General chat tools are excellent at producing an answer. Quietly is built to help you move a real piece of work forward, with the right context, visible assumptions, and a clear hand-off.</p></div>
+        <div class="moat-grid">
+          <article><b>01 · Persistent working context</b><h3>Your context compounds.</h3><p>Profiles, CV variants, portfolio snapshots, check-ins, research, plans, and conversation history stay connected so you do not have to re-explain yourself every time.</p></article>
+          <article><b>02 · Decision support, not black-box automation</b><h3>See what matters now.</h3><p>Quietly turns current evidence into a priority, the reason behind it, risks to watch, and one useful next action. You stay in control of what is changed or submitted.</p></article>
+          <article><b>03 · Workflows that close the loop</b><h3>From thought to follow-through.</h3><p>Move naturally from a conversation to a profile update, a tailored application, a wealth check-in, a portfolio review, or a research-backed plan.</p></article>
+        </div>
+      </section>
+
+      <section class="workflow-section" id="workflow">
+        <div class="section-shell">
+          <div class="section-heading"><p class="eyebrow">HOW IT FEELS TO USE</p><h2>Ask naturally. Quietly does the organizing.</h2><p>You can start with an incomplete thought. Quietly asks for the missing facts, stores approved context, calculates what it can, and points you to the right workspace when a deeper view is useful.</p></div>
+          <div class="workflow-grid"><div><span>1</span><h3>Say what you need</h3><p>“Help me prepare for this role” or “What changed in my money this month?”</p></div><div><span>2</span><h3>Fill the gaps together</h3><p>Quietly asks focused follow-up questions instead of making silent assumptions.</p></div><div><span>3</span><h3>Get a grounded next step</h3><p>See the evidence, trade-offs, and action—then open the relevant Career or Wealth view when needed.</p></div></div>
+        </div>
+      </section>
+
+      <section class="privacy-section" id="privacy">
+        <div class="section-shell privacy-grid">
+          <div><p class="eyebrow">YOUR DATA, YOUR WORKSPACE</p><h2>Useful intelligence without giving up the keys.</h2></div>
+          <div><p>Quietly’s guided local setup keeps prompts, profile files, chats, attachments, career records, wealth records, and generated outputs in the local Quietly data directory, while Ollama stores the downloaded model locally.</p><p class="muted">Internet research is available when you choose it, but Quietly treats the web as evidence to validate—not as a reason to silently act. Advanced setup can use a local or remote model, with a clear trade-off: remote providers receive the context you send.</p></div>
+        </div>
+      </section>
+
+      <section class="section-shell requirements">
+        <div class="section-heading"><p class="eyebrow">GET STARTED</p><h2>Start with one useful conversation.</h2></div>
+        <div class="steps"><div><b>01</b><h3>Install and choose privacy</h3><p>Download the current macOS or Windows build. Choose guided local setup for the most private path, or advanced setup when you need a different model endpoint.</p></div><div><b>02</b><h3>Give Quietly your context</h3><p>Build a career profile, add a CV, import a read-only portfolio snapshot, or record a simple wealth check-in. You can update or reset your data later.</p></div><div><b>03</b><h3>Follow the next action</h3><p>Ask a question, review the evidence, and use the suggested action. Quietly keeps the workflow moving without pretending to be your broker, recruiter, or decision-maker.</p></div></div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><div><span class="brand-mark">Q<span>.</span></span> Quietly</div><p>Private intelligent workspace for macOS and Windows.</p><a href="https://github.com/chibuikeeugene/quietly" target="_blank" rel="noreferrer">Source and documentation</a></footer>
+  </body>
+  <script>
+    // Resolve the newest available Windows asset without assuming a stable release exists.
+    (() => {
+      const button = document.getElementById('windows-download');
+      const status = document.getElementById('windows-download-status');
+      const releases = 'https://github.com/chibuikeeugene/quietly/releases';
+      fetch('https://api.github.com/repos/chibuikeeugene/quietly/releases?per_page=20', {
+        headers: { Accept: 'application/vnd.github+json' }
+      })
+        .then(response => response.ok ? response.json() : Promise.reject())
+        .then(releasesList => {
+          const release = (releasesList || []).find(candidate =>
+            (candidate.assets || []).some(item => /^Quietly-Windows-x64-v.*\.zip$/i.test(item.name))
+          );
+          const asset = (release?.assets || []).find(item => /^Quietly-Windows-x64-v.*\.zip$/i.test(item.name));
+          if (!asset) throw new Error('Windows asset unavailable');
+          button.href = asset.browser_download_url;
+          button.dataset.release = release.tag_name || '';
+          if (status) status.textContent = `${release.tag_name} · Windows 10/11 x64 · direct ZIP download`;
+        })
+        .catch(() => {
+          button.href = releases;
+          if (status) status.textContent = 'Windows 10/11 x64 · releases are available when a build is published';
+        });
+    })();
+  </script>
+</html>
